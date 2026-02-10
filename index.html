@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResumeAI Agent // TERMINAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --neon-green: #00ff41;
+        --neon-green-dim: #008f11;
+        --neon-cyan: #0ff;
+        --bg-black: #050505;
+        --bg-dark: #0a0a0a;
+      }
+      
+      body {
+        font-family: 'Share Tech Mono', monospace;
+        background-color: var(--bg-black);
+        color: var(--neon-green);
+        overflow: hidden;
+      }
+
+      /* CRT Scanline Effect */
+      .scanlines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0) 50%,
+          rgba(0, 0, 0, 0.2) 50%,
+          rgba(0, 0, 0, 0.2)
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 50;
+        animation: scroll 10s linear infinite;
+      }
+      
+      .crt-flicker {
+        animation: flicker 0.15s infinite;
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 255, 65, 0.02);
+        z-index: 49;
+      }
+
+      /* Custom Scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #001100;
+        border-left: 1px solid var(--neon-green-dim);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: var(--neon-green-dim);
+        border: 1px solid var(--neon-green);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: var(--neon-green);
+      }
+
+      /* Animations */
+      @keyframes scroll {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 100%; }
+      }
+
+      @keyframes flicker {
+        0% { opacity: 0.9; }
+        50% { opacity: 1.0; }
+        100% { opacity: 0.95; }
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+      .text-glow {
+        text-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green-dim);
+      }
+      
+      .border-glow {
+        box-shadow: 0 0 10px var(--neon-green-dim), inset 0 0 5px var(--neon-green-dim);
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+        "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <div class="crt-flicker"></div>
+    <div id="root"></div>
+  </body>
+</html>

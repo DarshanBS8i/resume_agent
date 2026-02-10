@@ -1,0 +1,5 @@
+{
+  "name": "Darshan BS Agent",
+  "description": "An interactive, agentic AI chatbot that represents Darshan BS's resume.",
+  "requestFramePermissions": []
+}
